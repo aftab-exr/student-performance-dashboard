@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -7,14 +8,15 @@ st.set_page_config(
     layout="wide"
 )
 
+DATA_PATH = Path(__file__).resolve().parent / "data" / "StudentPerformanceFactors.csv"
+
 @st.cache_data
 def load_data(uploaded_file=None):
     if uploaded_file is not None:
         return pd.read_csv(uploaded_file)
-    try:
-        return pd.read_csv("data/StudentPerformanceFactors.csv")
-    except FileNotFoundError:
-        return None
+    if DATA_PATH.exists():
+        return pd.read_csv(DATA_PATH)
+    return None
 
 st.title("Student Performance Analytics Dashboard")
 st.markdown("Explore academic outcomes, compare key student factors, and visualize performance trends.")
@@ -24,7 +26,7 @@ uploaded_file = st.sidebar.file_uploader("Upload StudentPerformanceFactors.csv",
 df = load_data(uploaded_file)
 
 if df is None:
-    st.warning("Place `StudentPerformanceFactors.csv` inside a `data/` folder or upload it via the sidebar to begin.")
+    st.warning("Dataset not found at `data/StudentPerformanceFactors.csv`. Upload a CSV via the sidebar to begin.")
     st.stop()
 
 df.columns = df.columns.str.strip()
