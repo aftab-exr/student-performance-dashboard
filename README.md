@@ -3,7 +3,7 @@
 An interactive data analytics web application built with **Python**, **Pandas**, **Streamlit**, and **Matplotlib** to explore academic performance drivers, compare outcomes across student groups, and visualize score distributions.
 
 ## Live Demo
-- **Live Dashboard:** [Add your Streamlit Community Cloud URL here after deployment]
+- **Live Dashboard:** https://student-performance-dashboard-rus5smpfzh58dczowm6pg6.streamlit.app/
 - **Dataset:** `data/StudentPerformanceFactors.csv` (bundled for immediate exploration, with optional sidebar CSV upload)
 
 ## Key Features
